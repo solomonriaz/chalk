@@ -256,4 +256,6 @@ export {
 	stderrColor as supportsColorStderr,
 };
 
+export {default as legible} from './legible.js';
+
 export default chalk;

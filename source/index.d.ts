@@ -434,4 +434,35 @@ Basic color names. The combination of foreground and background color names.
 */
 export const colors: readonly ColorName[];
 
+export type LegibleOptions = {
+	/**
+	The contrast ratio to reach, from 1 to 21.
+
+	[WCAG](https://www.w3.org/TR/WCAG22/#contrast-minimum) recommends `4.5` for text, and `7` for enhanced contrast.
+
+	@default 4.5
+	*/
+	readonly ratio?: number;
+};
+
+/**
+Adjust a color so that it can be read on a background, while keeping its hue.
+
+The color is returned unchanged if it has enough contrast. Otherwise, it is made lighter or darker by as little as possible. If no color is good enough, it returns black or white, whichever is better.
+
+The result is only exact with Truecolor support (`chalk.level === 3`).
+
+@param color - The HEX value of the text color.
+@param background - The HEX value of the background color.
+@returns A HEX value for use with `chalk.hex()`.
+
+@example
+```
+import chalk, {legible} from 'chalk';
+
+console.log(chalk.bgHex('#1e1e1e').hex(legible('#0000ff', '#1e1e1e'))('Readable blue'));
+```
+*/
+export function legible(color: string, background: string, options?: LegibleOptions): string;
+
 export default chalk;

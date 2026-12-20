@@ -172,6 +172,23 @@ console.log(foregroundColorNames.includes('pink'));
 //=> false
 ```
 
+### legible(color, background, options?)
+
+Adjust a HEX color so that it can be read on a background, while keeping its hue. Useful for colors you don't control, such as those of GitHub labels, themes, or hashes of usernames.
+
+```js
+import chalk, {legible} from 'chalk';
+
+const background = '#1e1e1e';
+const label = '#0000ff'; // Contrast of 1.9, barely visible
+
+console.log(chalk.bgHex(background).hex(legible(label, background))('Readable blue'));
+```
+
+The color is returned unchanged if it has enough contrast. Otherwise, it is made lighter or darker by as little as possible in the [OKLab](https://bottosson.github.io/posts/oklab/) color space. Set `options.ratio` to the contrast ratio to reach. The default of `4.5` is what [WCAG](https://www.w3.org/TR/WCAG22/#contrast-minimum) recommends for text.
+
+The result is only exact with Truecolor support (`chalk.level === 3`).
+
 ## Styles
 
 ### Modifiers
